@@ -22,6 +22,8 @@
 @define-color backgrounddark #FFFFFF;
 @define-color tagsbackground1 @color12;
 @define-color tagsbackground2 #FFFFFF;
+@define-color workspacesbackground1 @color12;
+@define-color workspacesbackground2 #FFFFFF;
 @define-color bordercolor @color11;
 @define-color textcolor1 @color12;
 @define-color textcolor2 #FFFFFF;
@@ -57,6 +59,7 @@ tooltip {
     border-color: @border-color;
     color: #ffffff;
 }
+
 
 #taskbar button,
 #tags button {
@@ -107,6 +110,49 @@ tooltip {
     border-radius: 10px;
 }
 
+
+#taskbar button,
+#workspaces button {
+    padding: 0px 3px;
+    margin: 3px 2px;
+    border-radius: 4px;
+    color: @textcolor1;
+    background-color: @workspacesbackground2;
+    transition: all 0.1s linear;
+    opacity: 0.4;
+}
+
+#taskbar button.active,
+#workspaces button.active {
+    color: @textcolor1;
+    background: @workspacesbackground2;
+    border-radius: 4px;
+    min-width: 30px;
+    animation: gradient_f 20s ease-in infinite;
+    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+    opacity: 1.0;
+}
+
+#taskbar button:hover,
+#workspaces button:hover {
+    color: @red;
+    background: @workspacesbackground2;
+    border-radius: 3px;
+    opacity:0.6;
+    animation: gradient_f 20s ease-in infinite;
+    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.682);
+}
+
+#workspaces button.focused {
+    color: #d8dee9;
+}
+
+#workspaces button.urgent {
+    color: #11111b;
+    border-radius: 10px;
+}
+
+
 /*-----module groups----*/
 .modules-left,
 .modules-right {
@@ -145,6 +191,7 @@ tooltip {
 #window,
 #wireplumber,
 #tags,
+#workspaces,
 #custom-backlight,
 #custom-browser,
 #custom-cava_mviz,

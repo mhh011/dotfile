@@ -3,7 +3,7 @@
 
 iDIR="$HOME/.config/swaync/icons"
 notification_timeout=1000
-step=5  # INCREASE/DECREASE BY THIS VALUE
+step=1  # INCREASE/DECREASE BY THIS VALUE
 
 # Get brightness
 get_backlight() {
@@ -53,7 +53,7 @@ change_backlight() {
 	brightnessctl set -d intel_backlight "${new_brightness}%"
 	get_icon
 	current=$new_brightness
-	notify_user
+	# notify_user
 }
 
 # Execute accordingly

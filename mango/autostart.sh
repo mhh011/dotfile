@@ -1,69 +1,37 @@
-#! /bin/bash
+#!/bin/bash
 # 自启动脚本 仅作参考
 
 set +e
 
 # obs
+# dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots >/dev/null 2>&1
+# /usr/lib/xdg-desktop-portal-wlr &
+
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots
 /usr/lib/xdg-desktop-portal-wlr &
-
-# scale
-# wlr-randr --output eDP-1 --custom-mode 1920x1200@240Hz --scale 1
-# wlr-randr --output eDP-1 --pos 0,0
-# wlr-randr --output HDMI-A-1 --pos 2570,0 --custom-mode 2560x1440@120Hz
-
-
-
-# notify
-swaync -c $HOME/.config/mango/swaync/config.json -s $HOME/.config/mango/swaync/style.css &
-
-# night light
-wlsunset -T 3501 -t 3500 &
-
-# wallpaper
-swaybg -m fill -i "/home/mhh/Pictures/wallpapers/Anime-Girl-Night-Sky.jpg" &
-
-# top bar
-# waybar -c ~/.config/mango/waybar-config/simple/config -s ~/.config/mango/waybar-config/simple/style.css &
-waybar -c ~/.config/mango/waybar-config/laptop/config -s ~/.config/mango/waybar-config/laptop/style.css &
 
 
 # xwayland dpi scale
 echo "Xft.dpi: 140" | xrdb -merge #dpi缩放
-# xrdb merge ~/.Xresources
+# xrdb merge ~/.Xresources >/dev/null 2>&1
+
+# dms shell
+# QT_WAYLAND_FORCE_DPI=96 dms run >/dev/null 2>&1 &
+# dms run >/dev/null 2>&1 &
+qs -c noctalia-shell >/dev/null 2>&1 &
+
 
 # ime input
-fcitx5 --replace -d &
+fcitx5 --replace -d >/dev/null 2>&1 &
 
 # keep clipboard content
-wl-clip-persist --clipboard regular --reconnect-tries 0 &
+wl-clip-persist --clipboard regular --reconnect-tries 0 >/dev/null 2>&1 &
 
 # clipboard content manager
-wl-paste --type text --watch cliphist store & 
-
-# bluetooth 
-blueman-applet &
-
-# network
-nm-applet &
+wl-paste --type text --watch cliphist store >/dev/null 2>&1 &
 
 # Permission authentication
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 
-# for private use not for you
-# [ -e /dev/sda4 ] && udisksctl mount -t ext4 -b /dev/sda4
-# cp ~/.config/eww/System-Menu/eww.yuck.hyprland  ~/.config/eww/System-Menu/eww.yuck
-eww daemon -c $HOME/.config/mango/eww &
-
-# idle to lightdown and shutdown screen
-~/.config/mango/scripts/idle.sh &
-
 # inhibit by audio
-sway-audio-idle-inhibit &
-
-# change light value and volume value by swayosd-client in keybind
-swayosd-server &
-
-# gsettings set org.gnome.desktop.interface scaling-factor 1.5
-gsettings set org.gnome.desktop.interface text-scaling-factor 1.5
-
+sway-audio-idle-inhibit >/dev/null 2>&1 &
