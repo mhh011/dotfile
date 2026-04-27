@@ -3,7 +3,8 @@ bind=SUPER,r,reload_config
 
 # menu and terminal
 # bind=Alt,space,spawn,wofi --normal-window -c ~/.config/mango/wofi/config -s ~/.config/mango/wofi/style.css
-bind=SUPER,space,spawn,foot -a foot-float
+# bind=SUPER,space,spawn,foot -a foot-float
+bind=SUPER,space,spawn,kitty --class kitty-float
 bind=Alt,Return,spawn,foot
 bind=SUPER, Return, spawn, kitty
 #bind=Alt,space,spawn,rofi -config ~/.config/mango/rofi/config.rasi -show drun
@@ -53,7 +54,8 @@ bind=CTRL+ALT,Right,smartresizewin,right
 
 # switch window status
 bind=SUPER,g,toggleglobal,
-bind=ALT,Tab,toggleoverview,
+bind=Alt,Tab,spawn,wswitch next
+# bind=ALT,Tab,toggleoverview,
 bind=ALT,backslash,togglefloating,
 bind=ALT,a,togglemaximizescreen,
 bind=ALT,f,togglefullscreen,
@@ -151,6 +153,13 @@ bind=ALT+SHIFT,e,spawn,Thunar
 bind=CTRL+SUPER,Return,spawn,foot -e yazi
 bind=CTRL+ALT,a,spawn,bash ~/.config/mango/scripts/screenshot.sh
 
+bind=ALT,c,spawn,dms color pick
+bind=ALT+SHIFT,a,spawn, dms screenshot
+
+bind=none,Print,spawn,~/.local/bin/msnap gui
+bind=SHIFT,Print,spawn_shell,~/.local/bin/msnap shot --region
+bind=ALT,Print,spawn_shell,~/.local/bin/msnap cast --toggle --region
+
 bind=Alt,space,spawn,qs -c noctalia-shell ipc call launcher toggle
 bind=SUPER,c,spawn,qs -c noctalia-shell ipc call controlCenter toggle
 bind=SUPER,s,spawn,qs -c noctalia-shell ipc call settings toggle
@@ -160,22 +169,14 @@ bind=SUPER,x,spawn,qs -c noctalia-shell ipc call sessionMenu toggle
 bind=SUPER,l,spawn,qs -c noctalia-shell ipc call lockScreen lock
 bind=ALT,period,spawn,qs -c noctalia-shell ipc call volume increase
 bind=ALT,comma,spawn,qs -c noctalia-shell ipc call volume decrease
-# bind=CTRL,comma,spawn,qs -c noctalia-shell ipc call brightness increase
-# bind=CTRL,period,spawn,qs -c noctalia-shell ipc call brightness decrease
-bind=SUPER,comma,spawn,~/.config/mango/scripts/Brightness.sh --dec
-bind=SUPER,period,spawn,~/.config/mango/scripts/Brightness.sh --inc
+bind=CTRL,period,spawn,qs -c noctalia-shell ipc call brightness increase
+bind=CTRL,comma,spawn,qs -c noctalia-shell ipc call brightness decrease
+# bind=CTRL,comma,spawn,~/.config/mango/scripts/Brightness.sh --dec
+# bind=CTRL,period,spawn,~/.config/mango/scripts/Brightness.sh --inc
+bind=SUPER,d,spawn,qs -c noctalia-shell ipc call darkMode toggle
 
 
 bind=SUPER,w,spawn,qs -c noctalia-shell ipc call wallpaper toggle
-
-bind=ALT,c,spawn,dms color pick
-bind=ALT+SHIFT,a,spawn, dms screenshot
-bind=none,XF86AudioRaiseVolume,spawn,dms ipc call audio increment 3
-bind=none,XF86AudioLowerVolume,spawn,dms ipc call audio decrement 3
-bind=none,XF86MonBrightnessUp,spawn,dms ipc call brightness increment 1 "intel_backlight"
-bind=none,XF86MonBrightnessDown,spawn,dms ipc call brightness decrement 1 "intel_backlight"
-bind=SUPER,p,spawn,dms ipc call processlist toggle
-# bind=SUPER,P,spawn,dms ipc call notepad toggle
 
 bind=SUPER+ALT,Return,spawn,mpv --player-operation-mode=pseudo-gui
 # Mouse Button Bindings
@@ -186,8 +187,6 @@ mousebind=SUPER+CTRL,btn_left,minimized
 mousebind=SUPER+CTRL,btn_right,killclient
 mousebind=SUPER+CTRL,btn_middle,togglefullscreen
 mousebind=NONE,btn_middle,togglemaximizescreen,0
-mousebind=NONE,btn_left,toggleoverview,-1
-mousebind=NONE,btn_right,killclient,0
 
 # Axis Bindings
 axisbind=SUPER,UP,viewtoleft_have_client
@@ -206,3 +205,8 @@ gesturebind=none,left,4,viewtoleft_have_client
 gesturebind=none,right,4,viewtoright_have_client
 gesturebind=none,up,4,toggleoverview
 gesturebind=none,down,4,toggleoverview
+
+bind=alt+super+ctrl,Left,scroller_stack,left
+bind=alt+super+ctrl,Right,scroller_stack,right
+bind=alt+super+ctrl,Up,scroller_stack,up
+bind=alt+super+ctrl,Down,scroller_stack,down

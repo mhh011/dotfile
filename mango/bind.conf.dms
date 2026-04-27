@@ -3,7 +3,8 @@ bind=SUPER,r,reload_config
 
 # menu and terminal
 # bind=Alt,space,spawn,wofi --normal-window -c ~/.config/mango/wofi/config -s ~/.config/mango/wofi/style.css
-bind=SUPER,space,spawn,foot -a foot-float
+# bind=SUPER,space,spawn,foot -a foot-float
+bind=SUPER,space,spawn,kitty --class kitty-float
 bind=Alt,Return,spawn,foot
 bind=SUPER, Return, spawn, kitty
 #bind=Alt,space,spawn,rofi -config ~/.config/mango/rofi/config.rasi -show drun
@@ -185,8 +186,6 @@ mousebind=SUPER+CTRL,btn_left,minimized
 mousebind=SUPER+CTRL,btn_right,killclient
 mousebind=SUPER+CTRL,btn_middle,togglefullscreen
 mousebind=NONE,btn_middle,togglemaximizescreen,0
-mousebind=NONE,btn_left,toggleoverview,-1
-mousebind=NONE,btn_right,killclient,0
 
 # Axis Bindings
 axisbind=SUPER,UP,viewtoleft_have_client

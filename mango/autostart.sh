@@ -7,8 +7,8 @@ set +e
 # dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots >/dev/null 2>&1
 # /usr/lib/xdg-desktop-portal-wlr &
 
-dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots
-/usr/lib/xdg-desktop-portal-wlr &
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots >/dev/null 2>&1
+/usr/lib/xdg-desktop-portal-hyprland &
 
 
 # xwayland dpi scale
@@ -17,21 +17,25 @@ echo "Xft.dpi: 140" | xrdb -merge #dpi缩放
 
 # dms shell
 # QT_WAYLAND_FORCE_DPI=96 dms run >/dev/null 2>&1 &
-# dms run >/dev/null 2>&1 &
-qs -c noctalia-shell >/dev/null 2>&1 &
+# qs -c noctalia-shell &
 
 
 # ime input
 fcitx5 --replace -d >/dev/null 2>&1 &
 
 # keep clipboard content
-wl-clip-persist --clipboard regular --reconnect-tries 0 >/dev/null 2>&1 &
+# wl-clip-persist --clipboard regular --reconnect-tries 0 >/dev/null 2>&1 &
 
 # clipboard content manager
-wl-paste --type text --watch cliphist store >/dev/null 2>&1 &
+# wl-paste --type text --watch cliphist store >/dev/null 2>&1 &
 
 # Permission authentication
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 
 # inhibit by audio
-sway-audio-idle-inhibit >/dev/null 2>&1 &
+# sway-audio-idle-inhibit >/dev/null 2>&1 &
+
+# snappy-switcher --daemon &
+
+#dms run >/dev/null 2>&1 &
+qs -c noctalia-shell >/dev/null 2>&1 &
